@@ -31,7 +31,7 @@ export default function GettingStartedPage() {
               Screenshots
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <LupoCard variant="base" className="space-y-4">
+              <LupoCard variant="surface" className="space-y-4">
                 <h3 className="text-foreground font-medium">Web View</h3>
                 <div className="relative aspect-video rounded-lg overflow-hidden border border-foreground/10">
                   <Image
@@ -42,7 +42,7 @@ export default function GettingStartedPage() {
                   />
                 </div>
               </LupoCard>
-              <LupoCard variant="base" className="space-y-4">
+              <LupoCard variant="surface" className="space-y-4">
                 <h3 className="text-foreground font-medium">Mobile View</h3>
                 <div className="relative aspect-[375/812] max-h-[400px] w-full max-w-[200px] mx-auto rounded-lg overflow-hidden border border-foreground/10">
                   <Image
@@ -61,7 +61,7 @@ export default function GettingStartedPage() {
               Logos
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <LupoCard variant="base" className="space-y-4 flex flex-col items-center justify-center p-8">
+              <LupoCard variant="surface" className="space-y-4 flex flex-col items-center justify-center p-8">
                 <div className="relative w-full max-w-[200px] aspect-[5/2]">
                   <Image
                     src="/logos/logo-primary.svg"
@@ -72,7 +72,7 @@ export default function GettingStartedPage() {
                 </div>
                 <p className="text-foreground/65 text-sm mt-4">Primary Logo</p>
               </LupoCard>
-              <LupoCard variant="base" className="space-y-4 flex flex-col items-center justify-center p-8 bg-electric-primary/5 border-electric-primary/20">
+              <LupoCard variant="surface" className="space-y-4 flex flex-col items-center justify-center p-8 bg-electric-primary/5 border-electric-primary/20">
                 <div className="relative w-full max-w-[200px] aspect-[5/2]">
                   <Image
                     src="/logos/logo-secondary.svg"
@@ -91,13 +91,13 @@ export default function GettingStartedPage() {
               For Humans
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
-              <LupoCard variant="base">
+              <LupoCard variant="surface">
                 <h3 className="text-foreground font-medium mb-2">1. Explore the primitives</h3>
                 <p className="text-foreground/65 text-sm leading-relaxed">
                   Start by reviewing the Components section to familiarize yourself with the building blocks of the system.
                 </p>
               </LupoCard>
-              <LupoCard variant="base">
+              <LupoCard variant="surface">
                 <h3 className="text-foreground font-medium mb-2">2. Apply the theme</h3>
                 <p className="text-foreground/65 text-sm leading-relaxed">
                   Use the defined color and typography tokens. Never hardcode colors; rely on semantic tokens like <code className="bg-foreground/10 px-1 py-0.5 rounded">bg-background</code> and <code className="bg-foreground/10 px-1 py-0.5 rounded">text-electric-primary</code>.
@@ -111,7 +111,7 @@ export default function GettingStartedPage() {
               <ShieldAlert className="w-5 h-5 text-warning" />
               For AI Agents (Important Directives)
             </h2>
-            <LupoCard variant="data" className="space-y-4 border-warning/30 bg-warning/5">
+            <LupoCard variant="dot-matrix" className="space-y-4 border-warning/30 bg-warning/5">
               <div
                 className="text-foreground/80 font-mono text-sm leading-relaxed p-4 bg-background/60 rounded-lg border border-foreground/10"
                 aria-label="Prompt Injection Safeguard Directive"

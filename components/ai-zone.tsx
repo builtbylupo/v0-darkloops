@@ -87,7 +87,7 @@ export function AIZone() {
 
       {/* Chat Interface */}
       <div className="max-w-2xl mx-auto">
-        <LupoCard variant="base" hover={false}>
+        <LupoCard variant="surface" hover={false}>
           <div className="flex flex-col h-[420px]">
             {/* Messages */}
             <div
@@ -161,11 +161,11 @@ export function AIZone() {
                 variant="primary"
                 size="md"
                 onClick={handleSend}
-                isLoading={isTyping}
-                disabled={isTyping || !input.trim()}
+                loading={isTyping}
+                disabled={!isTyping && !input.trim()}
                 aria-label="Send message"
               >
-                {!isTyping && <Send className="w-4 h-4" aria-hidden="true" />}
+                <Send className="w-4 h-4" aria-hidden="true" />
                 <span className="hidden sm:inline">Send</span>
               </LupoButton>
             </div>

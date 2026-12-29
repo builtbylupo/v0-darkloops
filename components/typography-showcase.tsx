@@ -18,7 +18,7 @@ export function TypographyShowcase() {
       <AgentNote section="typography" />
 
       {/* Font Families */}
-      <LupoCard variant="base" hover={false}>
+      <LupoCard variant="surface" hover={false}>
         <h2 className="font-display text-lg text-foreground mb-5">Font Families</h2>
         <div className="space-y-4">
           {fontFamilies.map((font) => (
@@ -31,7 +31,7 @@ export function TypographyShowcase() {
       </LupoCard>
 
       {/* Headings */}
-      <LupoCard variant="base" hover={false}>
+      <LupoCard variant="surface" hover={false}>
         <h2 className="font-display text-lg text-foreground mb-5">Headings</h2>
         <div className="space-y-4">
           {headingScale.map((heading, index) => (
@@ -47,7 +47,7 @@ export function TypographyShowcase() {
       </LupoCard>
 
       {/* Body Text */}
-      <LupoCard variant="base" hover={false}>
+      <LupoCard variant="surface" hover={false}>
         <h2 className="font-display text-lg text-foreground mb-5">Body Text</h2>
         <div className="space-y-4">
           {bodyTextSamples.map((sample) => (
@@ -59,7 +59,7 @@ export function TypographyShowcase() {
       </LupoCard>
 
       {/* Labels */}
-      <LupoCard variant="base" hover={false}>
+      <LupoCard variant="surface" hover={false}>
         <h2 className="font-display text-lg text-foreground mb-5">Labels</h2>
         <div className="flex flex-wrap gap-2">
           {sampleLabels.map((label) => (
