@@ -383,7 +383,7 @@ export const prompts: PromptItem[] = [
     category: "Components",
     title: "Status chips",
     prompt:
-      "Show a set of status chips (default, active, success, warning) with matching icons, and explain when to use each variant.",
+      "Show a set of status chips (default, accent, success, warning) with matching icons, and explain when to use each variant.",
   },
   {
     id: "empty-state",

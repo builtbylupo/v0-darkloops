@@ -27,7 +27,6 @@ export function LupoChip({
 
   const variantClasses: Record<ChipVariant, string> = {
     default: "bg-background/40 border border-foreground/15 text-foreground/90",
-    active: "bg-electric-primary/15 border border-electric-primary/60 text-electric-primary",
     accent: "bg-electric-primary/15 border border-electric-primary/60 text-electric-primary",
     technical: "bg-background/30 border border-dashed border-foreground/25 text-foreground/75 font-mono",
     success: "bg-success/15 border border-success/60 text-success",

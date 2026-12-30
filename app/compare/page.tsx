@@ -3,11 +3,12 @@
 import { useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowUpRight, Check, Copy, Code2, Eye, Layers3, Scale, ShieldCheck } from "lucide-react"
+import { contractTotals } from "@/lib/component-contract"
 
 const comparison = [
   { feature: "Designed for", values: ["People and coding agents", "Developers building accessible primitives", "Developers assembling app UI", "Product teams and enterprises"] },
   { feature: "Documentation", values: ["Visual guidance plus explicit agent context", "APIs, examples, accessibility guidance", "Registries, examples and source code", "Extensive APIs, patterns and design guidance"] },
-  { feature: "Scope", values: ["15+ curated components · 8 variants", "Broad foundation of unstyled primitives", "Flexible, extensible component collections", "Large, feature-rich ecosystems"] },
+  { feature: "Scope", values: [`${contractTotals.components} brand components · ${contractTotals.variants} variants`, "Broad foundation of unstyled primitives", "Flexible, extensible component collections", "Large, feature-rich ecosystems"] },
   { feature: "Styling model", values: ["Opinionated dark, calm, accessible defaults", "Unstyled; bring your own design system", "Source-owned styling and configurable tokens", "Comprehensive themes and token systems"] },
   { feature: "Main advantage", values: ["Clear guardrails for consistent agent output", "Accessibility and behavior with styling freedom", "Ownership and rapid composition", "Breadth, integrations and mature tooling"] },
   { feature: "Main tradeoff", values: ["Smaller scope and less visual flexibility", "Requires substantial styling work", "Ongoing ownership and maintenance", "Greater conceptual and API surface"] },
