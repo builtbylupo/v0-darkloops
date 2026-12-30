@@ -45,7 +45,6 @@ export const componentContract = {
     title: "Chips",
     variants: {
       default: "Default",
-      active: "Active",
       accent: "Accent",
       technical: "Technical",
       success: "Success",
@@ -92,6 +91,12 @@ export const componentSpec = contractEntries<string, ContractEntry>(componentCon
     })),
   ],
 )
+
+/** Totals for copy that states the system's scope, such as the Compare page. */
+export const contractTotals = {
+  components: Object.keys(componentContract).length,
+  variants: Object.values(componentContract).reduce((total, { variants }) => total + Object.keys(variants).length, 0),
+}
 
 export const formatSpec = (facts: { key: string; value: string }[]) =>
   facts.map(({ key, value }) => `${key}: ${value}`).join("\n")

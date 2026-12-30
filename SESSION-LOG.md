@@ -1,6 +1,6 @@
 # RESUME HERE
 
-Last verified: 2026-12-29.
+Last verified: 2026-12-30.
 
 **Status:** live at [v0-darkloops.vercel.app](https://v0-darkloops.vercel.app). Vercel deploys every merge to `main`. The `Checks` workflow runs `pnpm check` on every PR.
 
