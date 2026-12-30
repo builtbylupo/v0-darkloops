@@ -83,7 +83,7 @@ The habits worth copying to every project (README layout, AGENTS.md, checks, cen
 ## Adding components
 
 - shadcn primitive: `npx shadcn@latest add <component>`; it follows `components.json`.
-- Brand component: add `components/lupo-<name>.tsx`, style it only with tokens from `app/globals.css`, and render it in `components/component-showcase.tsx`.
+- Brand component: add `components/lupo-<name>.tsx`, style it only with tokens from `app/globals.css`, add its variants to `lib/component-contract.ts`, and render it in `components/component-showcase.tsx`.
 - New animation: add the keyframes and class to `app/globals.css`, with a duration of 4s or more (loading indicators are the only exception) and add the class to the `prefers-reduced-motion` block.
 
 ## Configuration
@@ -94,7 +94,7 @@ The site needs no environment variables and holds no secrets, so there is no `.e
 
 | What | Where it lives | Backed up | How to get it back |
 |------|----------------|-----------|--------------------|
-| Code, docs, screenshots | GitHub, `localwolfpackai/v0-darkloops` | Yes, every push | Clone the repo |
+| Code, docs, screenshots | GitHub, `builtbylupo/v0-darkloops` | Yes, every push | Clone the repo |
 | Deploy settings and domain | Vercel project `v0-darkloops` (team humanlup) | No, dashboard only | Reconnect the repo in Vercel; the defaults work, with no env vars to re-enter |
 | Visitor analytics | Vercel Analytics | No | Not recoverable; nothing depends on it |
 | The original v0 chat | [v0.app/chat/gwXJCrz4WRz](https://v0.app/chat/gwXJCrz4WRz) | No | Not needed; the repo is the source of truth |

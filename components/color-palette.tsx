@@ -29,7 +29,7 @@ export function ColorPalette() {
       <AgentNote section="colors" />
 
       {/* Swatches */}
-      <LupoCard variant="base" hover={false}>
+      <LupoCard variant="surface" hover={false}>
         <h2 className="font-display text-lg text-foreground mb-5">Core Palette</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {colorTokens.map((c) => (
@@ -39,7 +39,7 @@ export function ColorPalette() {
       </LupoCard>
 
       {/* Gradients */}
-      <LupoCard variant="base" hover={false}>
+      <LupoCard variant="surface" hover={false}>
         <h2 className="font-display text-lg text-foreground mb-5">Gradients</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {gradientTokens.map((g) => (

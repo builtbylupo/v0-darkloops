@@ -53,7 +53,7 @@ pnpm check
 app/            pages, layout, sitemap, robots, OG card, favicon
 components/     brand components and the showcase sections
 components/ui/  shadcn and Radix primitives
-lib/            site copy (content.ts) and the canonical URL (site.ts)
+lib/            site copy (content.ts), component props (component-contract.ts) and the canonical URL (site.ts)
 public/         logos, favicons and static images
 design/         screenshots, including the hero before and after
 scripts/        the browser contrast audit

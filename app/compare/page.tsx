@@ -118,7 +118,7 @@ export default function ComparePage() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-foreground/10"><div className="mx-auto max-w-[1120px] px-5 sm:px-8 py-8 flex flex-wrap justify-between gap-4 text-xs text-foreground/65"><span>DarkLup: built for humans, readable by agents.</span><a className="hover:text-foreground" href="https://github.com/localwolfpackai/v0-darkloops" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></div></footer>
+      <footer className="border-t border-foreground/10"><div className="mx-auto max-w-[1120px] px-5 sm:px-8 py-8 flex flex-wrap justify-between gap-4 text-xs text-foreground/65"><span>DarkLup: built for humans, readable by agents.</span><a className="hover:text-foreground" href="https://github.com/builtbylupo/v0-darkloops" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></div></footer>
     </div>
   )
 }

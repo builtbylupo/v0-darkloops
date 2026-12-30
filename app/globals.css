@@ -501,36 +501,14 @@ html {
   animation: spin 0.8s linear infinite;
 }
 
-/* ─── Agent Context Card ────────────────────────────────────────────────────
-   Hatching texture separates machine-directed AgentNote blocks from the
-   human-readable UI.
-──────────────────────────────────────────────────────────────────────────── */
-.agent-context-card {
-  position: relative;
-  border: 1px solid rgba(69, 163, 255, 0.4);
-  background-color: rgba(69, 163, 255, 0.05);
-  overflow: hidden;
-  border-radius: 12px;
+@keyframes spinner-fade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }
 
-/* Diagonal hatching texture */
-.agent-context-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: repeating-linear-gradient(
-    45deg,
-    transparent,
-    transparent 10px,
-    rgba(69, 163, 255, 0.05) 10px,
-    rgba(69, 163, 255, 0.05) 11px
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-
-.agent-context-card > * {
-  position: relative;
-  z-index: 1;
+/* Still shows work in progress, without rotation. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow {
+    animation: spinner-fade 2s ease-in-out infinite;
+  }
 }

@@ -8,6 +8,7 @@ import {
   Grid3x3,
   type LucideIcon,
 } from "lucide-react"
+import { componentSpec, formatSpec, type CardVariant } from "@/lib/component-contract"
 
 /**
  * Centralized content for the DarkLup Design System docs.
@@ -21,9 +22,7 @@ export const siteConfig = {
   fullName: "DarkLup Design System",
   tagline: "Made by Lupo",
   creditUrl: "https://humanlup.com",
-  githubUrl: "https://github.com/localwolfpackai/v0-darkloops",
-  devToolsNote:
-    "While working with DevTools to test, the DevTools AI noted that this system\u2019s strength lies in its \u201cStructural Dichotomy\u201d: the clear separation between human-readable design and agent-native context.",
+  githubUrl: "https://github.com/builtbylupo/v0-darkloops",
 } as const
 
 /** Sections that appear in the navigation and drive routing. */
@@ -152,15 +151,11 @@ export const agentNotes: Record<string, AgentNote> = {
   },
   components: {
     directive:
-      "Agent: import these primitives directly; do not reinvent them. Each accepts a `variant` and `size` prop. The enumerated values below are the only supported ones.",
-    usage: [
-      { key: "LupoButton.variant", value: "primary | secondary | electric | holographic | neon | power" },
-      { key: "LupoCard.variant", value: "base | electric | circuit | holographic | data | status" },
-      { key: "LupoChip.variant", value: "default | active | electric | technical | success | warning" },
-      { key: "size", value: "sm | md | lg" },
-    ],
-    prompt:
-      "Build the UI using DarkLup's LupoButton, LupoCard, and LupoChip. Only use the documented variant and size values; never hardcode bespoke styles.",
+      "Agent: import these primitives directly; do not reinvent them. The props and values below are the only supported ones, and they differ per component.",
+    usage: componentSpec,
+    prompt: `Build the UI using DarkLup's LupoButton, LupoCard, and LupoChip. Use only the props and values below; never hardcode bespoke styles.
+
+${formatSpec(componentSpec)}`,
   },
   colors: {
     directive:
@@ -194,7 +189,7 @@ export const agentNotes: Record<string, AgentNote> = {
       { key: "effect-types", value: "glow | shimmer | circuit | matrix" },
       { key: "role", value: "decorative only" },
       { key: "accessibility", value: "aria-hidden, non-blocking" },
-      { key: "motion", value: "ambient loops 4s+, off under prefers-reduced-motion; loading indicators exempt" },
+      { key: "motion", value: "ambient loops 4s+, off under prefers-reduced-motion; loading indicators may loop faster, and the button spinner fades instead of spinning under reduced motion" },
       { key: "color", value: "color-mix(in oklab, var(--electric-primary) N%, transparent), never rgba()" },
     ],
     prompt:
@@ -233,6 +228,17 @@ export const agentNotes: Record<string, AgentNote> = {
     prompt:
       "Interact with the DarkLup canvas, then use Export to capture the elements as JSON. Parse that JSON snapshot rather than reading the rendered DOM.",
   },
+}
+
+/* ------------------------------- Components ------------------------------- */
+
+export const cardDescriptions: Record<CardVariant, string> = {
+  surface: "Simple container with subtle styling.",
+  accent: "Draws attention to featured content.",
+  grid: "Grid pattern for data or code.",
+  shimmer: "Slow sheen for special items.",
+  "dot-matrix": "Dotted pattern for metrics.",
+  status: "Left border indicates state.",
 }
 
 /* --------------------------------- Colors --------------------------------- */
@@ -363,7 +369,7 @@ export const prompts: PromptItem[] = [
     category: "Components",
     title: "Pricing tiers",
     prompt:
-      "Design a three-tier pricing section using DarkLup cards. Use the electric variant to highlight the recommended plan, and keep the feature lists short and scannable.",
+      "Design a three-tier pricing section using DarkLup cards. Use the accent card variant to highlight the recommended plan, and keep the feature lists short and scannable.",
   },
   {
     id: "form",

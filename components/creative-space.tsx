@@ -162,7 +162,7 @@ export function CreativeSpace() {
       </div>
 
       {/* Canvas */}
-      <LupoCard variant="base" hover={false}>
+      <LupoCard variant="surface" hover={false}>
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-sm font-medium text-foreground/70">Canvas</h2>
           <LupoChip variant="technical" size="sm">{elements.length} elements</LupoChip>
@@ -224,19 +224,19 @@ export function CreativeSpace() {
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4">
-        <LupoCard variant="base" hover={false} className="p-4">
+        <LupoCard variant="surface" hover={false} className="p-4">
           <div className="text-center">
             <div className="text-2xl font-medium text-electric-primary tabular-nums">{shapesCount}</div>
             <div className="text-xs text-foreground/65 mt-1">Shapes</div>
           </div>
         </LupoCard>
-        <LupoCard variant="base" hover={false} className="p-4">
+        <LupoCard variant="surface" hover={false} className="p-4">
           <div className="text-center">
             <div className="text-2xl font-medium text-electric-secondary tabular-nums">{glyphsCount}</div>
             <div className="text-xs text-foreground/65 mt-1">Symbols</div>
           </div>
         </LupoCard>
-        <LupoCard variant="base" hover={false} className="p-4">
+        <LupoCard variant="surface" hover={false} className="p-4">
           <div className="text-center">
             <div className="text-2xl font-medium text-foreground tabular-nums">{textsCount}</div>
             <div className="text-xs text-foreground/65 mt-1">Text</div>

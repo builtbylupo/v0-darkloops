@@ -59,7 +59,7 @@ export function PromptLibrary() {
         {visiblePrompts.map((item) => {
           const isCopied = copiedId === item.id
           return (
-            <LupoCard key={item.id} variant="base" hover={false} className="flex flex-col gap-4">
+            <LupoCard key={item.id} variant="surface" hover={false} className="flex flex-col gap-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-2 min-w-0">
                   <LupoChip variant="technical" size="sm">

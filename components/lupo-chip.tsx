@@ -1,9 +1,10 @@
 import type React from "react"
 import { cn } from "@/lib/utils"
+import type { ChipSize, ChipVariant } from "@/lib/component-contract"
 
 interface LupoChipProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: "default" | "active" | "electric" | "technical" | "success" | "warning"
-  size?: "sm" | "md"
+  variant?: ChipVariant
+  size?: ChipSize
   /** Optional leading icon. Pass a lucide icon sized to match (e.g. w-3 h-3). */
   icon?: React.ReactNode
 }
@@ -19,15 +20,15 @@ export function LupoChip({
   const baseClasses =
     "inline-flex items-center gap-1.5 rounded-lg font-medium transition-all duration-200 ease-in-out"
 
-  const sizeClasses = {
+  const sizeClasses: Record<ChipSize, string> = {
     sm: "px-2 py-0.5 text-xs",
     md: "px-3 py-1 text-sm",
   }
 
-  const variantClasses = {
+  const variantClasses: Record<ChipVariant, string> = {
     default: "bg-background/40 border border-foreground/15 text-foreground/90",
     active: "bg-electric-primary/15 border border-electric-primary/60 text-electric-primary",
-    electric: "bg-electric-primary/15 border border-electric-primary/60 text-electric-primary",
+    accent: "bg-electric-primary/15 border border-electric-primary/60 text-electric-primary",
     technical: "bg-background/30 border border-dashed border-foreground/25 text-foreground/75 font-mono",
     success: "bg-success/15 border border-success/60 text-success",
     warning: "bg-warning/15 border border-warning/60 text-warning",

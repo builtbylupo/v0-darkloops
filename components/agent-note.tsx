@@ -1,19 +1,30 @@
 "use client"
 
-import { useCallback, useState } from "react"
-import { Terminal, Copy, Check } from "lucide-react"
+import { useCallback, useEffect, useId, useState } from "react"
+import { Terminal, Copy, Check, ChevronDown } from "lucide-react"
+import { formatSpec } from "@/lib/component-contract"
 import { agentNotes } from "@/lib/content"
 import { cn } from "@/lib/utils"
 
 type CopyTarget = "spec" | "prompt"
 
 /**
- * Agent-directed callout. Width is owned here (not by callers) so every
- * instance renders identically across sections.
+ * Agent-directed callout: a slim bar that expands to the directive and spec.
+ * Closed on phones and open from the md breakpoint until someone toggles it.
+ * Width is owned here (not by callers) so every instance renders identically
+ * across sections. The text and JSON stay in the DOM while closed, so an agent
+ * reading the page still gets them.
  */
 export function AgentNote({ section }: { section: keyof typeof agentNotes }) {
   const note = agentNotes[section]
+  const contentId = useId()
   const [copied, setCopied] = useState<CopyTarget | null>(null)
+  // null until mounted: CSS picks the default for the viewport, so nothing jumps on load.
+  const [isOpen, setIsOpen] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    setIsOpen(window.matchMedia("(min-width: 48rem)").matches)
+  }, [])
 
   const copy = useCallback(async (target: CopyTarget, text: string) => {
     try {
@@ -27,24 +38,34 @@ export function AgentNote({ section }: { section: keyof typeof agentNotes }) {
 
   if (!note) return null
 
-  const specText = note.usage.map((fact) => `${fact.key}: ${fact.value}`).join("\n")
+  const specText = formatSpec(note.usage)
 
   return (
     <aside
       aria-label="Agent context"
       data-agent-note={section}
-      className="agent-context-card mx-auto flex w-full max-w-3xl flex-col gap-5 p-5 sm:p-6"
+      className="mx-auto w-full max-w-3xl rounded-xl border border-foreground/10 bg-background"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-electric-primary/25 bg-electric-primary/10 text-electric-primary"
+      <div className="flex items-center gap-3 pr-3">
+        <h2 className="min-w-0 flex-1">
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen ?? false}
+            aria-controls={contentId}
+            className="flex min-h-12 w-full items-center gap-2.5 rounded-xl pl-4 text-left font-mono text-xs uppercase tracking-wider text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-electric-primary"
           >
-            <Terminal className="size-3.5" />
-          </span>
-          <h3 className="font-mono text-xs uppercase tracking-wider text-electric-primary">For the agent</h3>
-        </div>
+            <Terminal className="size-4 shrink-0 text-electric-primary" aria-hidden="true" />
+            For the agent
+            <ChevronDown
+              className={cn(
+                "size-4 shrink-0 text-foreground/65 transition-transform duration-200 motion-reduce:transition-none",
+                isOpen === null ? "md:rotate-180" : isOpen && "rotate-180",
+              )}
+              aria-hidden="true"
+            />
+          </button>
+        </h2>
         {note.prompt && (
           <CopyButton
             label="Copy prompt"
@@ -54,18 +75,24 @@ export function AgentNote({ section }: { section: keyof typeof agentNotes }) {
         )}
       </div>
 
-      <p className="text-sm leading-relaxed text-foreground/75 text-pretty">{note.directive}</p>
+      <div
+        id={contentId}
+        className={cn(
+          "border-t border-foreground/10 px-4 pb-4 pt-3",
+          isOpen === null ? "hidden md:block" : !isOpen && "hidden",
+        )}
+      >
+        <p className="text-sm leading-relaxed text-foreground/75 text-pretty">{note.directive}</p>
 
-      <div className="flex flex-col gap-3 rounded-lg border border-foreground/[0.07] bg-background/30 p-4">
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-xs uppercase tracking-wider text-foreground/65">Spec</span>
+        <div className="mb-2 mt-3 flex items-center justify-between gap-3">
+          <h3 className="font-mono text-xs uppercase tracking-wider text-foreground/65">Spec</h3>
           <CopyButton label="Copy spec" copied={copied === "spec"} onClick={() => copy("spec", specText)} />
         </div>
-        <dl className="flex flex-col gap-1.5 font-mono text-xs leading-relaxed">
+        <dl className="flex flex-col gap-1 font-mono text-xs leading-relaxed">
           {note.usage.map((fact) => (
             <div key={fact.key} className="flex flex-col sm:flex-row sm:gap-2">
-              <dt className="shrink-0 text-electric-primary">{fact.key}:</dt>
-              <dd className="break-words text-foreground/65">{fact.value}</dd>
+              <dt className="shrink-0 font-medium text-foreground">{fact.key}:</dt>
+              <dd className="min-w-0 break-words text-foreground/75">{fact.value}</dd>
             </div>
           ))}
         </dl>
@@ -91,7 +118,7 @@ function CopyButton({ label, copied, onClick }: { label: string; copied: boolean
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs transition-colors",
+        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-xs transition-colors",
         copied
           ? "border-success/40 bg-success/15 text-success"
           : "border-electric-primary/20 bg-electric-primary/[0.06] text-electric-primary hover:border-electric-primary/40 hover:bg-electric-primary/10 hover:text-electric-primary",
