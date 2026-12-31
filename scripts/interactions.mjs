@@ -71,6 +71,14 @@ await Promise.all([
     await carousel.getByRole("button", { name: "Next image" }).click()
     assert.equal(await title.textContent(), "Descent", "it should loop")
   }),
+  check("Enter opens the slide the arrow keys moved to", { path: "/#gallery" }, async (page) => {
+    const carousel = page.getByRole("region", { name: "Featured images" })
+    await carousel.getByRole("button", { name: "Open Descent full screen" }).focus()
+    await page.keyboard.press("ArrowRight")
+    await page.waitForTimeout(100)
+    await page.keyboard.press("Enter")
+    await page.getByRole("dialog", { name: "Low tide" }).waitFor({ timeout: 2000 })
+  }),
   check("the carousel can be dragged on a phone", { path: "/#gallery", width: 390, hasTouch: true }, async (page) => {
     const carousel = page.getByRole("region", { name: "Featured images" })
     const box = await carousel.locator("[data-slot=carousel-content]").boundingBox()

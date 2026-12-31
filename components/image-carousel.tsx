@@ -20,7 +20,14 @@ export function ImageCarousel({ label, images, onOpen }: ImageCarouselProps) {
 
   useEffect(() => {
     if (!api) return
-    const update = () => setCurrent(api.selectedScrollSnap())
+    const update = () => {
+      const index = api.selectedScrollSnap()
+      setCurrent(index)
+      // If a slide has focus, move it along, so Enter opens the slide now showing.
+      if (api.containerNode().contains(document.activeElement)) {
+        api.slideNodes()[index].querySelector("button")?.focus({ preventScroll: true })
+      }
+    }
     update()
     api.on("select", update)
     api.on("reInit", update)
