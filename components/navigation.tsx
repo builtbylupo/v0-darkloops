@@ -21,7 +21,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) setIsMenuOpen(false)
+      if (window.innerWidth >= 1024) setIsMenuOpen(false)
     }
     window.addEventListener("resize", handleResize)
     return () => window.removeEventListener("resize", handleResize)
@@ -64,7 +64,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1" role="menubar" aria-label="Section links">
+          <div className="hidden lg:flex items-center gap-1" role="menubar" aria-label="Section links">
             {sections.map((section) => (
               <button
                 key={section.id}
@@ -86,14 +86,14 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
           <div className="flex items-center gap-2">
             <Link
               href="/compare"
-              className="hidden md:inline-flex items-center px-3 py-1.5 text-sm text-foreground/65 hover:text-electric-primary transition-colors"
+              className="hidden lg:inline-flex items-center px-3 py-1.5 text-sm text-foreground/65 hover:text-electric-primary transition-colors"
             >
               Compare
             </Link>
             <ThemeToggle />
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <LupoButton
               variant="secondary"
               size="sm"
@@ -116,7 +116,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
         {isMenuOpen && (
           <div
             id="mobile-nav"
-            className="md:hidden py-3 border-t border-foreground/[0.06]"
+            className="lg:hidden py-3 border-t border-foreground/[0.06]"
             role="menu"
           >
             <div className="grid grid-cols-2 gap-1.5">

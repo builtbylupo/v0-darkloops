@@ -48,7 +48,7 @@ It names the project (and its spelling), the stack, a table of real commands, nu
 - Skip link, visible focus rings, `aria-label` on icon-only buttons, one `h1` per page, alt text on informative images.
 - Decorative effects are `aria-hidden` and never gate content.
 - Motion: ambient loops 4s or longer, nothing flashes, all of it off under `prefers-reduced-motion`. Loading indicators are the only exception.
-- "Meets WCAG AA" is a result, not a goal. Run a contrast audit in both themes and record when it last passed. Reference: [scripts/contrast-audit.js](scripts/contrast-audit.js).
+- "Meets WCAG AA" is a result, not a goal. Run a contrast audit in both themes and record when it last passed. Reference: [scripts/site-check](scripts/site-check/README.md).
 
 ## 7. Agent context sits next to what it describes
 
@@ -134,7 +134,7 @@ Bring a repo up to the standard only when you're about to work in it. For a dorm
 | Token names and theme plumbing (`next-themes`, `:root` light, `.dark` dark) | Palette values in `app/globals.css` |
 | `lib/site.ts`, `sitemap.ts`, `robots.ts` | Routes, OG card design, favicon |
 | `AgentNote` shape (directive, usage facts, prompt) | The note contents in `lib/content.ts` |
-| `scripts/contrast-audit.js` | |
+| `scripts/site-check/` (browser checks, before and after sheets, screenshots) | `site-check.config.json` |
 | | Everything named `lupo-*`, the logo, the effects |
 
 ## Checklist for a new or existing repo

@@ -7,6 +7,10 @@
     "check": "pnpm typecheck && pnpm lint && pnpm build",
     "dev": "next dev",
     "lint": "eslint .",
+    "site:capture": "node scripts/site-check/capture.mjs",
+    "site:check": "node scripts/site-check/check.mjs",
+    "site:compare": "node scripts/site-check/compare.mjs",
+    "site:interactions": "node scripts/interactions.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit -p ."
   },

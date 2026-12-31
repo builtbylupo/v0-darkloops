@@ -1,5 +1,5 @@
 // WCAG 2.2 AA contrast audit. Runs in the browser, not in Node.
-// Usage: agent-browser eval "$(cat scripts/contrast-audit.js)"
+// Usage: check.mjs runs it on every page. On its own, paste it in a browser console.
 // Checks every visible text node and placeholder: 4.5:1 normal text, 3:1 large text (24px, or 18.66px bold).
 // Composites translucent text and background colors up the ancestor chain.
 // Text over a gradient or image cannot be measured, so it is listed under "unverified" for a manual check.

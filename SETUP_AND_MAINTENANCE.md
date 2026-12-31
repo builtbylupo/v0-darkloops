@@ -26,20 +26,23 @@ These are the exact commands used to verify each change. `pnpm check` runs the f
 | All three | `pnpm check` | The build's route table at the end |
 | Dev server | `pnpm dev` | `Ready` and http://localhost:3000 |
 | Strip trailing whitespace | `grep -rlE "[[:space:]]+$" app components lib --include=*.ts --include=*.tsx --include=*.css \| xargs sed -i -E 's/[[:space:]]+$//'` | No output |
-| WCAG 2.2 AA contrast, per page and theme | `agent-browser eval "$(cat scripts/contrast-audit.js)"` | JSON with `"failed": 0` |
+| Every page in a browser: contrast, sideways scroll, broken images, console errors | `pnpm site:check` | `No problems found.` |
+| Buttons, carousel and lightbox behave | `pnpm site:interactions` | `All passed.` |
+| Before and after sheets | `pnpm site:compare --before URL --after URL` | WebP files in `site-check-output/compare/` |
+| Retake the README and Getting started screenshots | `pnpm site:capture` | Four file names |
 | robots, sitemap and OG respond | `curl -s localhost:3000/robots.txt`, `curl -s localhost:3000/sitemap.xml`, `curl -sI localhost:3000/opengraph-image` | Text, XML, and `HTTP/1.1 200` with `content-type: image/png` |
 
-`agent-browser` is the browser tool v0 provides. Anywhere else, run the same script with Playwright: open the page, then `page.evaluate()` the file's contents.
+The `site:` commands need the built site running (`pnpm build && pnpm start`) and Playwright. Playwright is not in `package.json`; [scripts/site-check/README.md](scripts/site-check/README.md) says how to get it and how to use the checks in another repo. Pages, themes and widths are listed in `site-check.config.json`: add every new page or home tab there.
 
-Visual checks were done in both themes at 1192px and 390px wide. To force a theme, run `localStorage.setItem('theme', 'light')` (or `'dark'`) in the browser console and reload.
+To force a theme, run `localStorage.setItem('theme', 'light')` (or `'dark'`) in the browser console and reload.
 
 ### Contrast audit
 
-`scripts/contrast-audit.js` runs in the browser and checks every visible text node and placeholder against WCAG 2.2 AA: 4.5:1 for normal text, 3:1 for large text. Open each page and each home tab (`/#components`, `/#colors`, and so on) in both themes, then run it. It reports `failed: 0` when the page passes.
+`scripts/site-check/contrast-audit.js` checks every visible text node and placeholder against WCAG 2.2 AA: 4.5:1 for normal text, 3:1 for large text. `pnpm site:check` runs it on every page, theme and width.
 
 - Disabled controls are exempt under WCAG 1.4.3 and are skipped.
 - Text over a gradient or image cannot be measured. It is listed under `unverified` and needs a manual check.
-- Last run, 30 November 2026: 0 failures across all 8 home tabs, `/compare`, `/getting-started` and the 404 page, in light and dark, at 1280px and 390px.
+- Last run, 31 December 2026: 0 failures across all 9 home tabs, `/compare` and `/getting-started`, in light and dark, at 1440, 1024, 768, 390 and 360px.
 
 ## Theming
 
@@ -67,8 +70,9 @@ Visual checks were done in both themes at 1192px and 390px wide. To force a them
 | `app/icon.svg` | Spiral favicon | Next.js icon convention |
 | `app/opengraph-image.tsx` | Generated OG and Twitter card | Next.js metadata convention |
 | `public/icon-light-32x32.png`, `public/icon-dark-32x32.png`, `public/apple-icon.png` | Raster favicons | Browsers and iOS |
-| `public/logos/logo-primary.svg`, `logo-secondary.svg` | Logo files shown on the getting-started page | `app/getting-started/page.tsx` |
-| `public/images/screenshot-web.svg`, `screenshot-mobile.svg` | Screenshot placeholders on the getting-started page | `app/getting-started/page.tsx` |
+| `public/logos/*.svg` | Logo files, built by `scripts/build-logos.py` from `components/logo.tsx` and Geist | `app/getting-started/page.tsx` |
+| `public/images/screenshot-web.webp`, `screenshot-mobile.webp` | Real screenshots, retaken by `pnpm site:capture` | `app/getting-started/page.tsx` |
+| `public/gallery/*.webp` | The Gallery images, full and `-small`. Prompts in [design/gallery-prompts.md](design/gallery-prompts.md) | `components/gallery-image.tsx` |
 | `design/*.png` | README screenshots and earlier design snapshots | `README.md`, [`design/README.md`](design/README.md) |
 
 ## Reusing this in another project
@@ -117,6 +121,6 @@ Vercel deploys on every push to `main`. Work on a branch, open a PR, and merge o
 
 ## Known gaps
 
-- There are no unit or browser tests. CI covers type check, lint and build only.
-- The contrast audit runs by hand in a browser, not in CI. Running it in CI would need Playwright as a dev dependency.
+- There are no unit tests. CI covers type check, lint and build only.
+- The browser checks (`pnpm site:check`, `pnpm site:interactions`) run by hand, not in CI. Running them in CI would need Playwright as a dev dependency.
 - The site is on Next.js 14 while some docs and v0 default to 16. Upgrade deliberately, not as part of a content change.

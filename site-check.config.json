@@ -1,0 +1,24 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "themes": { "storageKey": "theme", "values": ["light", "dark"] },
+  "viewports": [1440, 1024, 768, 390, 360],
+  "pages": [
+    { "name": "overview", "path": "/" },
+    { "name": "components", "path": "/#components" },
+    { "name": "colors", "path": "/#colors" },
+    { "name": "typography", "path": "/#typography" },
+    { "name": "effects", "path": "/#effects" },
+    { "name": "gallery", "path": "/#gallery" },
+    { "name": "prompts", "path": "/#prompts" },
+    { "name": "assistant", "path": "/#ai" },
+    { "name": "canvas", "path": "/#creative" },
+    { "name": "compare", "path": "/compare" },
+    { "name": "getting-started", "path": "/getting-started" }
+  ],
+  "captures": [
+    { "path": "/", "file": "design/live-desktop.png", "width": 1440, "height": 900, "scale": 2, "theme": "dark" },
+    { "path": "/", "file": "design/live-mobile.png", "width": 390, "height": 664, "scale": 3, "theme": "dark" },
+    { "path": "/", "file": "public/images/screenshot-web.webp", "width": 1440, "height": 900, "scale": 1, "theme": "dark" },
+    { "path": "/", "file": "public/images/screenshot-mobile.webp", "width": 390, "height": 844, "scale": 2, "theme": "dark" }
+  ]
+}

@@ -4,6 +4,8 @@ import Link from "next/link"
 import Image from "next/image"
 import { LupoCard } from "@/components/lupo-card"
 import { Navigation } from "@/components/navigation"
+import { logoFiles } from "@/lib/content"
+import { cn } from "@/lib/utils"
 
 export default function GettingStartedPage() {
   const handleSectionChange = () => {
@@ -29,13 +31,13 @@ export default function GettingStartedPage() {
             <h2 id="screenshots" className="font-display text-2xl font-medium text-foreground mb-4">
               Screenshots
             </h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[5fr_2fr]">
               <LupoCard variant="surface" className="space-y-4">
                 <h3 className="text-foreground font-medium">Web View</h3>
-                <div className="relative aspect-video rounded-lg overflow-hidden border border-foreground/10">
+                <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-foreground/10">
                   <Image
-                    src="/images/screenshot-web.svg"
-                    alt="Web Screenshot"
+                    src="/images/screenshot-web.webp"
+                    alt="DarkLup home page on desktop, dark theme"
                     fill
                     className="object-cover"
                   />
@@ -43,10 +45,10 @@ export default function GettingStartedPage() {
               </LupoCard>
               <LupoCard variant="surface" className="space-y-4">
                 <h3 className="text-foreground font-medium">Mobile View</h3>
-                <div className="relative aspect-[375/812] max-h-[400px] w-full max-w-[200px] mx-auto rounded-lg overflow-hidden border border-foreground/10">
+                <div className="relative aspect-[390/844] w-full max-w-[200px] mx-auto rounded-lg overflow-hidden border border-foreground/10">
                   <Image
-                    src="/images/screenshot-mobile.svg"
-                    alt="Mobile Screenshot"
+                    src="/images/screenshot-mobile.webp"
+                    alt="DarkLup home page on a phone, dark theme"
                     fill
                     className="object-cover"
                   />
@@ -59,30 +61,21 @@ export default function GettingStartedPage() {
             <h2 id="logos" className="font-display text-2xl font-medium text-foreground mb-4">
               Logos
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <LupoCard variant="surface" className="space-y-4 flex flex-col items-center justify-center p-8">
-                <div className="relative w-full max-w-[200px] aspect-[5/2]">
-                  <Image
-                    src="/logos/logo-primary.svg"
-                    alt="Primary Logo"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                <p className="text-foreground/65 text-sm mt-4">Primary Logo</p>
-              </LupoCard>
-              <LupoCard variant="surface" className="space-y-4 flex flex-col items-center justify-center p-8 bg-electric-primary/5 border-electric-primary/20">
-                <div className="relative w-full max-w-[200px] aspect-[5/2]">
-                  <Image
-                    src="/logos/logo-secondary.svg"
-                    alt="Secondary Logo"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                <p className="text-foreground/65 text-sm mt-4">Secondary Logo</p>
-              </LupoCard>
-            </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {logoFiles.map(({ file, label, surface }) => (
+                <li key={file} className="overflow-hidden rounded-xl border border-foreground/10">
+                  <div className={cn("flex h-40 items-center justify-center px-8", surface)}>
+                    <Image src={`/logos/${file}`} alt={`DarkLup logo, ${label.toLowerCase()}`} width={160} height={40} className="h-10 w-auto" />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-t border-foreground/10 px-4 py-3 text-sm">
+                    <span className="text-foreground">{label}</span>
+                    <a href={`/logos/${file}`} download className="text-electric-primary underline-offset-4 hover:underline" aria-label={`Download the ${label.toLowerCase()} logo as SVG`}>
+                      Download SVG
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section aria-labelledby="human-instructions" className="space-y-6">

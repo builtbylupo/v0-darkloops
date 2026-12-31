@@ -32,6 +32,7 @@ export const navSections = [
   { id: "colors", label: "Colors", shortLabel: "Colors" },
   { id: "typography", label: "Typography", shortLabel: "Type" },
   { id: "effects", label: "Effects", shortLabel: "Effects" },
+  { id: "gallery", label: "Gallery", shortLabel: "Gallery" },
   { id: "prompts", label: "Prompts", shortLabel: "Prompts" },
   { id: "ai", label: "Assistant", shortLabel: "Chat" },
   { id: "creative", label: "Canvas", shortLabel: "Canvas" },
@@ -48,6 +49,10 @@ export const sectionHeaders: Record<string, { title: string; description: string
   colors: {
     title: "Colors",
     description: "A focused palette built for clarity and accessibility.",
+  },
+  gallery: {
+    title: "Gallery",
+    description: "The spiral in our logo turns up everywhere. Made with AI.",
   },
   typography: {
     title: "Typography",
@@ -195,6 +200,19 @@ ${formatSpec(componentSpec)}`,
     prompt:
       "Add DarkLup effects (glow, shimmer, circuit, matrix) as subtle decoration only. Keep them aria-hidden, loop them no faster than 4s, tint them by mixing tokens rather than raw rgba, and ensure content remains fully usable without them.",
   },
+  gallery: {
+    directive:
+      "Agent: reuse these image components instead of building a new slider. Every image needs real alt text, a width and a height. The carousel never plays by itself.",
+    usage: [
+      { key: "ImageCarousel", value: "label, images, onOpen(id): one large slide with its neighbors showing" },
+      { key: "ImageGrid", value: "rows, onOpen(id): rows fill the width, nothing is cropped" },
+      { key: "ImageLightbox", value: "images, openId, onClose: full screen, swipe or arrow keys" },
+      { key: "image", value: "{id, title, caption, alt, width, height}" },
+      { key: "files", value: "public/gallery/{id}.webp and {id}-small.webp" },
+    ],
+    prompt:
+      "Show images with DarkLup's ImageCarousel, ImageGrid and ImageLightbox. Give every image descriptive alt text, a width and a height. Do not add autoplay, and keep the arrow keys, swipe and reduced motion support.",
+  },
   prompts: {
     directive:
       "Agent: these prompts are pre-aligned to DarkLup conventions. Copy one verbatim as a starting instruction, then adapt the specifics; they already encode the system's tone and spacing rules.",
@@ -267,6 +285,56 @@ export const gradientTokens = [
   { className: "electric-gradient", name: "Accent", description: "Feature elements" },
   { className: "electric-blue-gradient", name: "Primary", description: "Call to action" },
 ]
+
+/* --------------------------------- Logos ---------------------------------- */
+
+/** Built by scripts/build-logos.py. Surfaces are fixed, so each logo sits on the color it is made for. */
+export const logoFiles = [
+  { file: "logo-on-dark.svg", label: "For dark backgrounds", surface: "bg-background-dark" },
+  { file: "logo-on-light.svg", label: "For light backgrounds", surface: "bg-background-light" },
+  { file: "logo-mark.svg", label: "Mark only", surface: "bg-background-dark" },
+  { file: "logo-one-color.svg", label: "One color", surface: "bg-background-light" },
+] as const
+
+/* -------------------------------- Gallery --------------------------------- */
+
+export interface GalleryImageItem {
+  /** File name in public/gallery, without the extension. */
+  id: string
+  title: string
+  caption: string
+  alt: string
+  width: number
+  height: number
+}
+
+const landscape = { width: 1600, height: 900 }
+const portrait = { width: 1200, height: 1600 }
+
+/** Grouped by desktop row. The prompts that made them are in design/gallery-prompts.md. */
+export const galleryRows: GalleryImageItem[][] = [
+  [
+    { id: "tide", title: "Low tide", caption: "A channel the sea drew in wet sand.", alt: "Aerial view of blue tidal water curling into a spiral on a pale beach, with two people at the center", ...landscape },
+    { id: "silk", title: "Cobalt", caption: "Pleated silk, coiled on limestone.", alt: "Pleated cobalt blue silk wound into a spiral on pale grey stone", ...portrait },
+  ],
+  [
+    { id: "atrium", title: "Skylight", caption: "A white ramp climbing to a disc of sky.", alt: "View straight up a white spiral ramp to a round skylight and blue sky", ...portrait },
+    { id: "stair", title: "Descent", caption: "A basalt staircase with one blue pool at the bottom.", alt: "Black stone spiral staircase seen from above, winding down to a small pool of blue light, with one person partway down", ...landscape },
+    { id: "film", title: "Last reel", caption: "35mm film, backlit on a lightbox.", alt: "Coil of film strip glowing blue on a lightbox against black", ...portrait },
+  ],
+  [
+    { id: "clay", title: "First pass", caption: "A potter's groove, still wet.", alt: "Potter's hands drawing a spiral into a wet clay bowl on a wheel", ...landscape },
+    { id: "library", title: "Reading room", caption: "Every shelf leads to one lit screen.", alt: "Round library seen from above, its shelves spiraling in to a person reading by the blue light of a laptop", ...landscape },
+  ],
+  [
+    { id: "fern", title: "Unopened", caption: "A young fern, still wound tight.", alt: "Close-up of a tightly coiled green fern frond edged in blue light", ...portrait },
+    { id: "ramp", title: "Night shift", caption: "One car, one long exposure, all the way down.", alt: "Spiral car park ramp at night from above, traced by a ribbon of blue-white headlights", ...landscape },
+    { id: "paper", title: "Blank page", caption: "Cotton paper, painted blue on the inside.", alt: "Rolled sheet of white paper with a bright blue inner face on a pale blue background", ...portrait },
+  ],
+]
+
+/** Carousel order. These are the landscape images, which suit the wide slide. */
+export const featuredImageIds = ["stair", "tide", "clay", "library", "ramp"]
 
 /* -------------------------------- Effects --------------------------------- */
 
