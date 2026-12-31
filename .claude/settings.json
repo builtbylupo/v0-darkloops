@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm check)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm build)",
+      "Bash(pnpm dev)",
+      "Bash(pnpm start:*)",
+      "Bash(pnpm install --frozen-lockfile)",
+      "Bash(pnpm site:check:*)",
+      "Bash(pnpm site:compare:*)",
+      "Bash(pnpm site:capture:*)",
+      "Bash(pnpm site:interactions:*)",
+      "Bash(node scripts/site-check/check.mjs:*)",
+      "Bash(node scripts/site-check/compare.mjs:*)",
+      "Bash(node scripts/site-check/capture.mjs:*)",
+      "Bash(node scripts/interactions.mjs:*)",
+      "Bash(python3 scripts/build-logos.py)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git fetch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push -u origin claude/*)"
+    ]
+  }
+}

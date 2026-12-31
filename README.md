@@ -12,6 +12,7 @@
 
 - **Overview**: the hero and the copyable agent context block.
 - **Components, Colors, Typography, Effects**: the working parts of the system, shown live.
+- **Gallery**: ten AI-made images of the DarkLup spiral, in a carousel, a grid and a full-screen viewer.
 - **Prompts, Assistant, Canvas**: a prompt library and two spaces for trying the system out.
 - **[Compare](https://v0-darkloops.vercel.app/compare)**: DarkLup next to Radix, shadcn and MUI, with the tradeoffs stated plainly.
 - **[Getting started](https://v0-darkloops.vercel.app/getting-started)**: the written guide for people and agents.
@@ -56,7 +57,7 @@ components/ui/  shadcn and Radix primitives
 lib/            site copy (content.ts), component props (component-contract.ts) and the canonical URL (site.ts)
 public/         logos, favicons and static images
 design/         screenshots, including the hero before and after
-scripts/        the browser contrast audit
+scripts/        browser checks you can copy to other repos, and the logo builder
 .github/        the Checks workflow
 ```
 

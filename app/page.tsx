@@ -8,6 +8,7 @@ import { ComponentShowcase } from "@/components/component-showcase"
 import { ColorPalette } from "@/components/color-palette"
 import { TypographyShowcase } from "@/components/typography-showcase"
 import { EffectShowcase } from "@/components/effect-showcase"
+import { GalleryShowcase } from "@/components/gallery-showcase"
 import { PromptLibrary } from "@/components/prompt-library"
 import { AIZone } from "@/components/ai-zone"
 import { CreativeSpace } from "@/components/creative-space"
@@ -20,6 +21,7 @@ const VALID_SECTIONS = [
   "colors",
   "typography",
   "effects",
+  "gallery",
   "prompts",
   "ai",
   "creative",
@@ -76,6 +78,7 @@ export default function HomePage() {
         {activeSection === "colors" && <ColorPalette />}
         {activeSection === "typography" && <TypographyShowcase />}
         {activeSection === "effects" && <EffectShowcase />}
+        {activeSection === "gallery" && <GalleryShowcase />}
         {activeSection === "prompts" && <PromptLibrary />}
         {activeSection === "ai" && <AIZone />}
         {activeSection === "creative" && <CreativeSpace />}

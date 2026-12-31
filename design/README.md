@@ -10,6 +10,8 @@ root stays clean and these read as what they are: a visual record of the design.
 | `cards.png` | Card component variants |
 | `effects.png` | Motion / effect showcase |
 | `footer.png` | Footer layout |
+| `checks/` | Dated before and after sheets from `pnpm site:compare` and earlier test runs |
+| `gallery-prompts.md` | The prompts and settings behind the Gallery images |
 | `live-desktop.png` | Live site home page on desktop, used in the root README |
 | `live-mobile.png` | Live site home page on a phone, used in the root README |
 

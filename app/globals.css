@@ -10,6 +10,7 @@
 
   /* Brand constants (same in both themes) */
   --background-dark: #0b0b0b;
+  --background-light: #f7f8fa;
   --accent-blue: #45a3ff;
   /* Light-theme text accents, darkened so they keep 4.5:1 on tinted surfaces */
   --electric-secondary: #4350c8;
@@ -37,7 +38,7 @@
   --shadow-inset-glow: inset 0 0 0 1px rgba(11, 11, 11, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 
   /* Semantic tokens consumed by Tailwind utilities */
-  --background: #f7f8fa;
+  --background: var(--background-light);
   --foreground: var(--text-primary);
   --card: rgba(255, 255, 255, 0.7);
   --card-foreground: var(--text-primary);
@@ -128,6 +129,7 @@
   /* DarkLup brand colors — registered so utilities like
      bg-background-dark, text-electric-primary, text-success, etc. are generated. */
   --color-background-dark: var(--background-dark);
+  --color-background-light: var(--background-light);
   --color-electric-primary: var(--electric-primary);
   --color-electric-secondary: var(--electric-secondary);
   --color-accent-blue: var(--accent-blue);
